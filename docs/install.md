@@ -10,10 +10,10 @@ Use Node.js with npm and Git. Run these commands in your project terminal. On Wi
 
 ```sh
 # Check discovery without installing
-npx skills add Tanjim-Noor/macro-micro-planning --list
+npx skills add Tanjim-Noor/Macro-Micro-Planning --list
 
 # Example project installation for Claude Code
-npx skills add Tanjim-Noor/macro-micro-planning --skill macro-micro-planning -a claude-code
+npx skills add Tanjim-Noor/Macro-Micro-Planning --skill macro-micro-planning -a claude-code
 ```
 
 Replace `claude-code` with the target below. Add `-g` for personal use across projects. Add `--copy` if your filesystem cannot use symbolic links. Check the [CLI options](https://github.com/vercel-labs/skills/blob/v1.10.1/docs/commands.md) if your version behaves differently.
@@ -32,7 +32,7 @@ For other clients use the [full registry table](agents.md). A local installation
 
 ## Chat apps
 
-Download the [packaged skill ZIP](https://github.com/Tanjim-Noor/macro-micro-planning/releases/latest/download/macro-micro-planning.zip). It contains one folder with SKILL.md and all supporting files. GitHub's source archive also includes repository documentation and an extra directory level.
+Download the [packaged skill ZIP](https://github.com/Tanjim-Noor/Macro-Micro-Planning/releases/latest/download/macro-micro-planning.zip). It contains one folder with SKILL.md and all supporting files. GitHub's source archive also includes repository documentation and an extra directory level.
 
 ### ChatGPT
 

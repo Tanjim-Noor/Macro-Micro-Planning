@@ -5,10 +5,10 @@
 Find your client below. Replace `AGENT_ID` with its ID and run in your target project. Add `-g` for a personal installation if a personal directory is listed.
 
 ```sh
-npx skills add Tanjim-Noor/macro-micro-planning --skill macro-micro-planning -a AGENT_ID
+npx skills add Tanjim-Noor/Macro-Micro-Planning --skill macro-micro-planning -a AGENT_ID
 ```
 
-For manual installation, extract the [release ZIP](https://github.com/Tanjim-Noor/macro-micro-planning/releases/latest/download/macro-micro-planning.zip) and place the whole `macro-micro-planning` folder inside **one** listed directory. A single copy can serve clients sharing a directory. Restart the client and ask it to describe the skill without editing anything.
+For manual installation, extract the [release ZIP](https://github.com/Tanjim-Noor/Macro-Micro-Planning/releases/latest/download/macro-micro-planning.zip) and place the whole `macro-micro-planning` folder inside **one** listed directory. A single copy can serve clients sharing a directory. Restart the client and ask it to describe the skill without editing anything.
 
 Directory data comes from the [Skills CLI 1.10.1 agent registry](https://github.com/vercel-labs/skills/blob/v1.10.1/docs/agents.md). These are installer targets. Availability, automatic activation, script execution and project write access depend on the client. Check the [latest registry](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for changes.
 

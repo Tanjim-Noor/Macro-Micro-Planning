@@ -2,14 +2,14 @@
 
 **Pick up a project in a fresh chat, even when you switch assistants.** This [Agent Skill](https://agentskills.io/specification) keeps milestones, work in progress, review evidence and the next action in versionable Markdown files inside your project.
 
-[Install by platform](docs/install.md) · [Download skill ZIP](https://github.com/Tanjim-Noor/macro-micro-planning/releases/latest/download/macro-micro-planning.zip) · [Try a walkthrough](docs/walkthrough.md) · [Inspect SKILL.md](skills/macro-micro-planning/SKILL.md) · [MIT](LICENSE)
+[Install by platform](docs/install.md) · [Download skill ZIP](https://github.com/Tanjim-Noor/Macro-Micro-Planning/releases/latest/download/macro-micro-planning.zip) · [Try a walkthrough](docs/walkthrough.md) · [Inspect SKILL.md](skills/macro-micro-planning/SKILL.md) · [MIT](LICENSE)
 
 ## Quick start
 
 From the project where you want to use the skill, run this with Node.js and npm installed. Choose the assistant in the installer if prompted.
 
 ```sh
-npx skills add Tanjim-Noor/macro-micro-planning --skill macro-micro-planning
+npx skills add Tanjim-Noor/Macro-Micro-Planning --skill macro-micro-planning
 ```
 
 For a particular client, append `-a codex`, `-a claude-code`, `-a grok` or another [agent ID](docs/agents.md). Add `-g` for a personal installation where supported. **ChatGPT or Claude web users** can go straight to the [upload guide](docs/install.md#chat-apps).
@@ -84,6 +84,6 @@ The assistant can adapt the [templates](skills/macro-micro-planning/assets/templ
 
 The workflow runs as text instructions. Optional [Python helpers](skills/macro-micro-planning/scripts) preview setup, create files and check structural consistency locally. They use the standard library and require no API key. Review scripts and project permissions before use. A passing structural check cannot establish that evidence is truthful or an approval was granted.
 
-[Run setup and tests](docs/walkthrough.md) · [Marketplace discovery](docs/discovery.md) · [Report a problem](https://github.com/Tanjim-Noor/macro-micro-planning/issues)
+[Run setup and tests](docs/walkthrough.md) · [Marketplace discovery](docs/discovery.md) · [Report a problem](https://github.com/Tanjim-Noor/Macro-Micro-Planning/issues)
 
 Contributions are welcome. For a new client, include the version, installation steps and how you verified discovery. Use fictional project data in examples.
