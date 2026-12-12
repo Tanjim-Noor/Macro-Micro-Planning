@@ -1,0 +1,4 @@
+interface:
+  display_name: "Macro and Micro Planning"
+  short_description: "Manage project tracks, reviews and handoffs"
+  default_prompt: "Use $macro-micro-planning to establish or resume project planning."
