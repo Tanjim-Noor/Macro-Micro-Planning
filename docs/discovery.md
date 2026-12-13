@@ -17,6 +17,8 @@ Public availability does not guarantee third-party listing, placement, endorseme
 
 **Macro Micro Planning** · Project management, developer workflows, collaboration
 
+Start each plan and review with a plain-language summary of the work, its impact and the next step.
+
 Keep a project resumable across AI sessions. Break milestones into track-specific Markdown plans, record evidence, review each completed plan and leave a separate handoff for the next contributor.
 
 > Use macro-micro-planning to map the current work, identify blockers and write the next concrete action for each project track.

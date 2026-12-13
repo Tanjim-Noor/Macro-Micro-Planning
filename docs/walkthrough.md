@@ -28,6 +28,16 @@ Suppose the empty query returns every item. Keep the plan open. A useful checkpo
 
 A handoff should name the exact fixture, its location, the result and the next action for the UI owner. A passing API review says nothing about whether the UI has been tested. See the [review](../skills/macro-micro-planning/assets/templates/review.md) and [handoff](../skills/macro-micro-planning/assets/templates/handoff.md) templates.
 
+## 4. Check the result as a returning reader
+
+Read the first paragraph of each file without looking at its status fields. The plan should now explain what changed. The review should tell you which checks passed, which failed and whether anything still blocks the interface work. The handoff should tell the next contributor where to start.
+
+For example, after a successful correction the review might open like this:
+
+> Blank and space-only searches now return an empty list. The test for an ordinary product name still finds the expected product. All three checks passed, so the interface team can start connecting the search box. We have not yet tested how the page displays an empty result.
+
+Keep the links to the actual tests and the detailed results in the review. If one of these checks was never run, say so and explain the effect on the next task.
+
 ## Optional local helpers
 
 Use Python 3.9 or newer. From the **extracted skill folder** or `skills/macro-micro-planning` in a checkout of this repository, replace `../demo` with an existing disposable directory. On Windows you can use `py -3` in place of `python`.

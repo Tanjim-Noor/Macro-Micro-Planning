@@ -1,5 +1,10 @@
 # {{track}} · {{name}}
 
+{{introduction}}
+
+<!-- planning:1.1 -->
+<!-- In one paragraph explain what this track will deliver, why it matters, how the milestones build on each other, where work stands and what comes next. -->
+
 - Track: {{track}}
 - Prefix: {{prefix}}
 - Scope and owner: pending discovery

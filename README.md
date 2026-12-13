@@ -20,6 +20,20 @@ Open a fresh session in the target project and ask:
 
 Installing makes the skill available. The prompt above asks the assistant to create project records. For a read-only first look, ask for an audit without edits.
 
+## Read the first paragraph to catch up
+
+Every plan, review and handoff now opens with the story of the work. A plan explains what needs to change and why. Once the work is finished, its opening describes what actually changed. The tracking fields, evidence tables and links stay below it.
+
+**Before** · A review that requires the reader to look up two tasks
+
+> API1-02 in review. Edge-case validation incomplete. UI1-01 dependency outstanding.
+
+**After** · The same review explains what the team can do next
+
+> Clearing the search box now returns an empty list, but typing a space still displays every product. Ordinary searches passed their tests. The interface team needs both kinds of blank input to behave alike before it can connect the search box. The service owner can fix this by trimming spaces before checking the query and then rerunning all three tests.
+
+See the [software and research examples](skills/macro-micro-planning/references/writing.md#examples) or [upgrade an existing project](docs/install.md#upgrade-project-templates).
+
 ## What survives a change of session?
 
 Imagine a team adding catalogue search. The backend developer has finished the index, the interface is underway and one edge case still fails. A new contributor can trace what happened without reconstructing a conversation.

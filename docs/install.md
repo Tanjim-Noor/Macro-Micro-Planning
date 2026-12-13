@@ -56,6 +56,20 @@ For text-only chat, share the [workflow](../skills/macro-micro-planning/assets/t
 
 Without repository write access, save the returned files into the project. For a later session, supply the index, selected macro, current plan, latest review and handoff, decisions and relevant evidence. Remove secrets before uploading any project material.
 
+## Upgrade project templates
+
+Version 1.1 adds a short explanation at the top of plans, reviews and handoffs. Update your skill installation first. Existing projects keep their local rules until you choose to refresh them.
+
+From the installed skill folder, replace `ROOT` with your project directory. Preview the changes first and review any local customisations before applying.
+
+```sh
+python scripts/initialize.py ROOT --upgrade
+python scripts/initialize.py ROOT --upgrade --apply
+python scripts/validate.py ROOT
+```
+
+The upgrade refreshes unmodified templates and managed instructions. It preserves existing plans and reviews. Older documents without an opening paragraph may produce a warning. For custom layouts, preserved local edits and the procedure without Python, follow the [upgrade guide](../skills/macro-micro-planning/references/migration.md#upgrade-an-existing-project-to-11).
+
 ## Verify, upgrade or remove
 
 Ask the assistant to locate the skill and explain the completion rules without making edits. Expect a matching full review, separate handoff and synchronised records. If it fails, check the directory level, active workspace, trust settings and duplicate installations. Reopen the client after changes.

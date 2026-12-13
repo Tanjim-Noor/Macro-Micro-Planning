@@ -9,6 +9,7 @@ cli.add_argument('root',type=Path)
 root = cli.parse_args().root.resolve()
 p = root/'planning'
 errors = []
+warnings = []
 states = 'planned active blocked in-review completed superseded'.split()
 docs = {}
 
@@ -57,6 +58,40 @@ register = p/'maintenance/TEMPLATE.md'
 for name in ['README','workflow','decisions-log','archive/README','maintenance/TEMPLATE',
              'macro-plans/TEMPLATE','micro-plans/TEMPLATE','reviews/TEMPLATE','handoffs/TEMPLATE']:
     read(p/(name+'.md'))
+# Old projects retain their original index. New records copied into them
+# carry the marker individually, including interim reviews and handoffs.
+marker = '<!-- planning:1.1 -->'
+new_project = marker in read(index)
+
+
+def check_opening(file):
+    body = read(file)
+    required = new_project or marker in body
+    heading = re.search(r'^# [^\n]+$', body, re.M)
+    rest = body[heading.end():].lstrip() if heading else ''
+    # Stop before metadata or a new block even when blank lines are missing.
+    paragraph = []
+    for line in rest.splitlines():
+        if not line.strip() or re.match(r'^\s*(?:[#|>]|[-+*]\s|\d+[.)]\s|<|~~~|```)', line):
+            break
+        paragraph.append(line.strip())
+    opening = ' '.join(paragraph)
+    messages = errors if required else warnings
+    if '{{' in opening or opening.lower().strip('. ') in {'pending','none','tbd','todo'}:
+        messages.append(f'{file.relative_to(root)} - unresolved opening paragraph')
+    elif not re.search(r'[^\W_]', opening):
+        messages.append(f'{file.relative_to(root)} - missing opening paragraph after title')
+
+
+for document in [index, register, p/'decisions-log.md', p/'archive/README.md']:
+    check_opening(document)
+for pattern in ['macro-plans/*.md', 'micro-plans/*/*.md', 'reviews/*/*.md',
+                'handoffs/*/*.md', 'maintenance/micro-plans/*.md',
+                'maintenance/reviews/*.md', 'maintenance/handoffs/*.md']:
+    for document in sorted(p.glob(pattern)):
+        if document.name != 'TEMPLATE.md':
+            check_opening(document)
+
 for name in ['AGENTS.md','CLAUDE.md','.claude/CLAUDE.md','GEMINI.md','.github/copilot-instructions.md']:
     f = root/name
     matches = [q for q in f.parent.glob('*') if q.name.lower()==f.name.lower()]
@@ -82,6 +117,10 @@ for macro in (p/'macro-plans').glob('*.md'):
     milestones = [r for r in rows(macro) if len(r)==5 and re.fullmatch(re.escape(prefix)+r'\d+',r[0])]
     check(len({r[0] for r in milestones})==len(milestones),macro,'duplicate milestone')
     if m.get('Milestone')!='none':
+        check('No milestone has been recorded here yet.' not in read(macro),
+              macro, 'replace the setup opening with actual progress')
+        check('The project goal and current progress still need to be confirmed.' not in read(index),
+              index, 'replace the setup opening with the project goal and current position')
         check(any(r[0]==m.get('Milestone') and r[2]==m.get('Status') for r in milestones),macro,'stale milestone row')
     record = [row for row in rows(index) if len(row)==7 and linked(index,macro,row[0])]
     check(len(record)==1,macro,'index row')
@@ -156,6 +195,8 @@ for file in p.rglob('*.md'):
     if file.name!='TEMPLATE.md':
         for target in links(file,read(file)):
             check(target.is_relative_to(root) and target.exists(),file,'broken or external local link '+str(target))
+for warning in warnings:
+    print('Legacy warning:', warning)
 for error in errors:
     print(error)
 print(len(ids),'plans checked,',len(errors),'errors')
